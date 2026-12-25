@@ -7,6 +7,7 @@ require_once __DIR__ . '/pages/dashboard.php';
 require_once __DIR__ . '/pages/clients.php';
 get_clients_form();
 $clients = show_clients_table();
+delete_client();
 
 ?>
 
@@ -294,7 +295,7 @@ $clients = show_clients_table();
                                     >
                                 </div>
 
-                                <button type="submit" class="w-full bg-forest text-white rounded-xl py-3 font-semibold hover:bg-[#164735] transition">
+                                <button type="submit" name="add_client" class="w-full bg-forest text-white rounded-xl py-3 font-semibold hover:bg-[#164735] transition">
                                     Ajouter le client
                                 </button>
 
@@ -343,7 +344,21 @@ $clients = show_clients_table();
                                             <td class="px-6 py-4"><?= e($client['date_permis']) ?></td>
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 <a href="/kari2/modify/clients_modify_form.php?edit=<?= (int) $client['client_id'] ?>#clients" class="text-forest font-semibold mr-3">Modifier</a>
-                                                <button type="button" name="delete_client"a& class="text-red-500 font-semibold">Supprimer</button>
+                                                <form method="POST" action="/kari2/index.php" class="inline">
+                                                    <input
+                                                        type="hidden"
+                                                        name="client_id"
+                                                        value="<?= (int) $client['client_id'] ?>"
+                                                    >
+
+                                                    <button
+                                                        type="submit"
+                                                        name="delete_client"
+                                                        class="text-red-500 font-semibold"
+                                                    >
+                                                        Supprimer
+                                                    </button>
+                                                </form>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
