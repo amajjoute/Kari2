@@ -6,7 +6,7 @@ require_once __DIR__ . '/pages/dashboard.php';
 
 require_once __DIR__ . '/pages/clients.php';
 get_clients_form();
-
+$clients = show_clients_table();
 
 ?>
 
@@ -300,15 +300,13 @@ get_clients_form();
 
                             </div>
                         </form>
-
-                        <?= e((string) get_clients_form("nom",)) ?>
                     </div>
 
 
                     <!-- CLIENT TABLE -->
                     <div class="xl:col-span-2 bg-white rounded-2xl border border-gray-100 overflow-hidden">
-
                         <div class="p-6 flex flex-col sm:flex-row gap-3 justify-between">
+
                             <div>
                                 <h3 class="font-display font-bold text-lg">Liste des clients</h3>
                                 <p class="text-sm text-gray-400 mt-1">Clients enregistrés dans le système</p>
@@ -335,18 +333,20 @@ get_clients_form();
                                 </thead>
 
                                 <tbody class="divide-y divide-gray-100">
-                                    <tr>
-                                        <td class="px-6 py-4 font-semibold">Client nom #001</td>
-                                        <td class="px-6 py-4 font-semibold">Client prenom #001</td>
-                                        <td class="px-6 py-4">0612345678</td>
-                                        <td class="px-6 py-4">exemple@gmail.com</td>
-                                        <td class="px-6 py-4">nador</td>
-                                        <td class="px-6 py-4">26/03/2021</td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
-                                            <button type="button" class="text-forest font-semibold mr-3">Modifier</button>
-                                            <button type="button" class="text-red-500 font-semibold">Supprimer</button>
-                                        </td>
-                                    </tr>
+                                    <?php foreach($clients as $client): ?>
+                                        <tr>
+                                            <td class="px-6 py-4 font-semibold"><?= e($client['nom']) ?></td>
+                                            <td class="px-6 py-4 font-semibold"><?= e($client['prenom']) ?></td>
+                                            <td class="px-6 py-4"><?= e($client['tel']) ?></td>
+                                            <td class="px-6 py-4"><?= e($client['email']) ?></td>
+                                            <td class="px-6 py-4"><?= e($client['ville']) ?></td>
+                                            <td class="px-6 py-4"><?= e($client['date_permis']) ?></td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <button type="button" class="text-forest font-semibold mr-3">Modifier</button>
+                                                <button type="button" class="text-red-500 font-semibold">Supprimer</button>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
                                 </tbody>
                             </table>
                         </div>
