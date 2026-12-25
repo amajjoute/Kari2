@@ -1,0 +1,55 @@
+<?php
+    require_once __DIR__ . '/../config/db.php';
+
+    function get_clients_form(): void
+    {
+        if($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            return;
+        }
+
+        $nom = trim($_POST['nom'] ?? '');
+        $prenom = trim($_POST['prenom'] ?? '');
+        $tel = trim($_POST['tel'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $ville = trim($_POST['ville'] ?? '');
+        $date_permis = trim($_POST['date_permis'] ?? '');
+
+        if (
+            empty($nom) ||
+            empty($prenom) ||
+            empty($tel) ||
+            empty($email) ||
+            empty($ville) ||
+            empty($date_permis)
+        ) {
+            exit("Tous les champs sont obligatoires.");
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            exit("Adresse email invalide.");
+        }
+
+        $sql = "
+            INSERT INTO client (nom, prenom, tel, email, ville, date_permis)
+            VALUES (:nom, :prenom, :tel, :email, :ville, :date_permis);
+        ";
+
+        $stmt = db()->prepare($sql);
+
+        $stmt->execute([
+            ':nom' => $nom,
+            ':prenom' => $prenom,
+            'tel' => $tel,
+            'email' => $email,
+            'ville' => $ville,
+            'date_permis' => $date_permis
+        ]);
+
+        redirect("/kari2/index.php#clients");
+    }
+
+    function show_clients_table(): void
+    {
+        
+    }
+?>
