@@ -74,7 +74,10 @@
 
     function delete_client(): void
     {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['delete_client'])) {
+        if (
+            $_SERVER['REQUEST_METHOD'] !== 'POST' ||
+            !isset($_POST['delete_client'])
+        ) {
             return;
         }
 
@@ -84,16 +87,28 @@
             exit("Identifiant du client invalide.");
         }
 
-        $sql = "
-                DELETE FROM client
-                WHERE client_id = :id
-        ";
+        $pdo = db();
 
-        $stmt = db()->prepare($sql);
+        $stmt = $pdo->prepare("
+            SELECT COUNT(*)
+            FROM reservation
+            WHERE client_id = :id
+        ");
 
-        $stmt->execute([
-            ':id' => $id
-        ]);
+        $stmt->execute([':id' => $id]);
+
+        $reservationsCount = (int) $stmt->fetchColumn();
+
+        if ($reservationsCount > 0) {
+            redirect('/kari2/index.php?error=client_has_reservations#clients');
+        }
+
+        $stmt = $pdo->prepare("
+            DELETE FROM client
+            WHERE client_id = :id
+        ");
+
+        $stmt->execute([':id' => $id]);
 
         redirect('/kari2/index.php#clients');
     }
