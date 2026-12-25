@@ -306,6 +306,15 @@ delete_client();
 
                     <!-- CLIENT TABLE -->
                     <div class="xl:col-span-2 bg-white rounded-2xl border border-gray-100 overflow-hidden">
+                        <?php if (($_GET['error'] ?? '') === 'client_has_reservations'): ?>
+                            <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-4">
+                                Impossible de supprimer ce client : il possède déjà des réservations.
+                            </div>
+                            <a href="/kari2/index.php#clients"
+                                class="text-red-700 font-semibold underline">
+                                Fermer
+                            </a>
+                        <?php endif; ?>
                         <div class="p-6 flex flex-col sm:flex-row gap-3 justify-between">
 
                             <div>
