@@ -1,7 +1,12 @@
 <?php
 
 require_once __DIR__ . '/config/db.php';
+
 require_once __DIR__ . '/pages/dashboard.php';
+
+require_once __DIR__ . '/pages/clients.php';
+get_clients_form();
+
 
 ?>
 
@@ -239,17 +244,54 @@ require_once __DIR__ . '/pages/dashboard.php';
 
                         <h3 class="font-display font-bold text-lg mb-5">Ajouter un client</h3>
 
-                        <form method="POST" action="clients.php">
+                        <form method="POST" action="/kari2/index.php#clients">
                             <div class="space-y-4">
 
                                 <div>
-                                    <label class="block text-sm font-semibold mb-2">Nom complet</label>
-                                    <input type="text" name="nom" minlength="2" maxlength="40" placeholder="Ex : Client #001" class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest">
+                                    <label class="block text-sm font-semibold mb-2">Nom</label>
+                                    <input type="text" name="nom" minlength="2" maxlength="40" class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Prenom</label>
+                                    <input type="text" name="prenom" minlength="2" maxlength="40" class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest">
                                 </div>
 
                                 <div>
                                     <label class="block text-sm font-semibold mb-2">Téléphone</label>
                                     <input type="tel" name="tel" pattern="06[0-9]{8}" placeholder="06XXXXXXXX" class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Adresse e-mail</label>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        maxlength="100"
+                                        placeholder="Ex : client@example.com"
+                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest"
+                                    >
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Ville</label>
+                                    <input
+                                        type="text"
+                                        name="ville"
+                                        minlength="2"
+                                        maxlength="50"
+                                        placeholder="Ex : Nador"
+                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest"
+                                    >
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Date d'obtention du permis</label>
+                                    <input
+                                        type="date"
+                                        name="date_permis"
+                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest"
+                                    >
                                 </div>
 
                                 <button type="submit" class="w-full bg-forest text-white rounded-xl py-3 font-semibold hover:bg-[#164735] transition">
@@ -259,6 +301,7 @@ require_once __DIR__ . '/pages/dashboard.php';
                             </div>
                         </form>
 
+                        <?= e((string) get_clients_form("nom",)) ?>
                     </div>
 
 
@@ -282,24 +325,23 @@ require_once __DIR__ . '/pages/dashboard.php';
                                 <thead class="bg-gray-50 text-gray-400">
                                     <tr>
                                         <th class="px-6 py-4">Nom</th>
+                                        <th class="px-6 py-4">Prenom</th>
                                         <th class="px-6 py-4">Téléphone</th>
+                                        <th class="px-6 py-4">Adresse e-mail</th>
+                                        <th class="px-6 py-4">Ville</th>
+                                        <th class="px-6 py-4">Date d'obtention du permis</th>
                                         <th class="px-6 py-4">Actions</th>
                                     </tr>
                                 </thead>
 
                                 <tbody class="divide-y divide-gray-100">
                                     <tr>
-                                        <td class="px-6 py-4 font-semibold">Client #001</td>
+                                        <td class="px-6 py-4 font-semibold">Client nom #001</td>
+                                        <td class="px-6 py-4 font-semibold">Client prenom #001</td>
                                         <td class="px-6 py-4">0612345678</td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
-                                            <button type="button" class="text-forest font-semibold mr-3">Modifier</button>
-                                            <button type="button" class="text-red-500 font-semibold">Supprimer</button>
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <td class="px-6 py-4 font-semibold">Client #002</td>
-                                        <td class="px-6 py-4">0623456789</td>
+                                        <td class="px-6 py-4">exemple@gmail.com</td>
+                                        <td class="px-6 py-4">nador</td>
+                                        <td class="px-6 py-4">26/03/2021</td>
                                         <td class="px-6 py-4 whitespace-nowrap">
                                             <button type="button" class="text-forest font-semibold mr-3">Modifier</button>
                                             <button type="button" class="text-red-500 font-semibold">Supprimer</button>
