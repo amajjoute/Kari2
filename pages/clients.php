@@ -48,8 +48,13 @@
         redirect("/kari2/index.php#clients");
     }
 
-    function show_clients_table(): void
+    function show_clients_table(): array
     {
-        
+        $stmt = db()->query("
+                            SELECT * FROM client
+                            ORDER BY client_id DESC
+        ");
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 ?>
