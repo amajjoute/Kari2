@@ -25,6 +25,11 @@ function db(): PDO
     }
 }
 
+function redirect(string $url): void
+{
+    header("Location: ".$url);
+    exit;
+}
 
 function e(string $value): string
 {
