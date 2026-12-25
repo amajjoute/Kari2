@@ -342,8 +342,8 @@ $clients = show_clients_table();
                                             <td class="px-6 py-4"><?= e($client['ville']) ?></td>
                                             <td class="px-6 py-4"><?= e($client['date_permis']) ?></td>
                                             <td class="px-6 py-4 whitespace-nowrap">
-                                                <button type="button" class="text-forest font-semibold mr-3">Modifier</button>
-                                                <button type="button" class="text-red-500 font-semibold">Supprimer</button>
+                                                <a href="/kari2/modify/clients_modify_form.php?edit=<?= (int) $client['client_id'] ?>#clients" class="text-forest font-semibold mr-3">Modifier</a>
+                                                <button type="button" name="delete_client"a& class="text-red-500 font-semibold">Supprimer</button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
