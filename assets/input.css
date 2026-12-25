@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@source "../index.php";
+@source "../modify/**/*.php";
+
+@theme {
+    --font-sans: "DM Sans", sans-serif;
+    --font-display: "Manrope", sans-serif;
+
+    --color-ink: #15251f;
+    --color-forest: #1d5945;
+    --color-mint: #dff3e8;
+    --color-lime: #c5f277;
+}
