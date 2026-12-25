@@ -57,4 +57,18 @@
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    function get_client_by_id(int $id): array|false
+    {
+        $stmt = db()->prepare("
+                            SELECT * FROM client
+                            WHERE client_id = :id
+        ");
+
+        $stmt->execute([
+            ':id' => $id
+        ]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 ?>
