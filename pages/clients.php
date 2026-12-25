@@ -3,7 +3,7 @@
 
     function get_clients_form(): void
     {
-        if($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['add_client'])) {
             return;
         }
 
@@ -70,5 +70,31 @@
         ]);
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    function delete_client(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['delete_client'])) {
+            return;
+        }
+
+        $id = filter_input(INPUT_POST, 'client_id', FILTER_VALIDATE_INT);
+
+        if (!$id || $id <= 0) {
+            exit("Identifiant du client invalide.");
+        }
+
+        $sql = "
+                DELETE FROM client
+                WHERE client_id = :id
+        ";
+
+        $stmt = db()->prepare($sql);
+
+        $stmt->execute([
+            ':id' => $id
+        ]);
+
+        redirect('/kari2/index.php#clients');
     }
 ?>
