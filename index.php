@@ -9,6 +9,9 @@ get_clients_form();
 $clients = show_clients_table();
 delete_client();
 
+require_once __DIR__ . '/pages/vehicules.php';
+get_vehicules_form();
+
 ?>
 
 <!DOCTYPE html>
@@ -397,7 +400,7 @@ delete_client();
 
                         <h3 class="font-display font-bold text-lg mb-5">Ajouter un véhicule</h3>
 
-                        <form method="POST" action="" class="space-y-4">
+                        <form method="POST" action="/kari2/index.php#vehicles" class="space-y-4">
 
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Marque</label>
@@ -407,6 +410,21 @@ delete_client();
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Modèle</label>
                                 <input type="text" name="modele" placeholder="Ex : Logan" class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Année</label>
+                                <input type="number" name="annee" min="0" placeholder="Ex : 2016" class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Carburant</label>
+                                <input type="text" name="carburant" placeholder="Ex : diesel" class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Couleur</label>
+                                <input type="text" name="couleur" placeholder="Ex : Noir" class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest">
                             </div>
 
                             <div>
@@ -424,7 +442,7 @@ delete_client();
                                 <input type="number" name="kilometrage" min="0" placeholder="Ex : 85000" class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest">
                             </div>
 
-                            <button type="submit" class="w-full bg-forest text-white rounded-xl py-3 font-semibold">
+                            <button type="submit" name="add_vehicule" class="w-full bg-forest text-white rounded-xl py-3 font-semibold">
                                 Ajouter le véhicule
                             </button>
 
@@ -450,6 +468,9 @@ delete_client();
                                         <th class="px-6 py-4">Immatriculation</th>
                                         <th class="px-6 py-4">Prix / jour</th>
                                         <th class="px-6 py-4">Kilométrage</th>
+                                        <th class="px-6 py-4">Année</th>
+                                        <th class="px-6 py-4">Carburant</th>
+                                        <th class="px-6 py-4">Couleur</th>
                                         <th class="px-6 py-4">Actions</th>
                                     </tr>
                                 </thead>
