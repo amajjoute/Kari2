@@ -12,6 +12,7 @@ delete_client();
 require_once __DIR__ . '/pages/vehicules.php';
 get_vehicules_form();
 $vehicules = show_vehicules_table();
+delete_vehicule();
 
 ?>
 
@@ -455,6 +456,16 @@ $vehicules = show_vehicules_table();
                     <!-- VEHICLE TABLE -->
                     <div class="xl:col-span-2 bg-white rounded-2xl border border-gray-100 overflow-hidden">
 
+                        <?php if (($_GET['error'] ?? '') === 'vehicule_has_reservations'): ?>
+                            <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-4">
+                                Impossible de supprimer cette vehicule : il possède déjà des réservations.
+                            </div>
+                            <a href="/kari2/index.php#vehicles"
+                                class="text-red-700 font-semibold underline">
+                                Fermer
+                            </a>
+                        <?php endif; ?>
+
                         <div class="p-6">
                             <h3 class="font-display font-bold text-lg">Parc automobile</h3>
                             <p class="text-sm text-gray-400 mt-1">Liste des véhicules enregistrés</p>
@@ -504,6 +515,7 @@ $vehicules = show_vehicules_table();
                                                     >
                                                         Supprimer
                                                     </button>
+                                                </form>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
