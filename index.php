@@ -490,7 +490,20 @@ $vehicules = show_vehicules_table();
                                             <td class="px-6 py-4"><?= e($vehicule['couleur']) ?></td>
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 <a href="/kari2/modify/vehicules_modify_form.php?edit=<?= (int) $vehicule['vehicule_id'] ?>#vehicles" class="text-forest font-semibold mr-3">Modifier</a>
-                                                <button type="button" class="text-red-500 font-semibold">Supprimer</button>
+                                                <form method="POST" action="/kari2/index.php" class="inline">
+                                                    <input
+                                                        type="hidden"
+                                                        name="vehicule_id"
+                                                        value="<?= (int) $vehicule['vehicule_id'] ?>"
+                                                    >
+
+                                                    <button
+                                                        type="submit"
+                                                        name="delete_vehicule"
+                                                        class="text-red-500 font-semibold"
+                                                    >
+                                                        Supprimer
+                                                    </button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
