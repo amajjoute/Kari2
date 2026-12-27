@@ -80,4 +80,14 @@
 
         redirect('/kari2/index.php#vehicles');
     }
+
+    function show_vehicules_table(): array
+    {
+        $stmt = db()->query("
+                            SELECT * FROM vehicule
+                            ORDER BY vehicule_id DESC
+        ");
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 ?>
