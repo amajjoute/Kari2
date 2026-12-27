@@ -90,4 +90,21 @@
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    function get_vehicule_by_id(int $id): array|false
+    {
+        $sql = "
+                SELECT * FROM vehicule
+                WHERE vehicule_id = :id
+        ";
+        $stmt= db()->prepare($sql);
+
+        $stmt->execute([
+            ':id' => $id
+        ]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    
 ?>
