@@ -106,5 +106,43 @@
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    
+    function delete_vehicule(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['delete_vehicule'])) {
+            return;
+        }
+
+        $id = filter_input(INPUT_POST, 'vehicule_id', FILTER_VALIDATE_INT);
+
+        if (!$id || $id <= 0) {
+            exit("Identifiant du vehicule invalide.");
+        }
+
+        $pdo = db();
+
+        $stmt = $pdo->prepare("
+                            SELECT COUNT(*)
+                            FROM reservation
+                            WHERE vehicule_id = :id
+        ");
+
+        $stmt->execute([
+            ':id' => $id
+        ]);
+
+        $reservationCount = (int) $stmt->fetchColumn();
+
+        if ($reservationCount > 0) {
+            redirect('/kari2/index.php?error=vehicule_has_reservations#vehicles');
+        }
+
+        $stmt = $pdo->prepare("
+            DELETE FROM vehicule
+            WHERE vehicule_id = :id
+        ");
+
+        $stmt->execute([':id' => $id]);
+
+        redirect('/kari2/index.php#vehicles');
+    }
 ?>
