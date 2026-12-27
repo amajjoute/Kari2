@@ -415,7 +415,7 @@ $vehicules = show_vehicules_table();
 
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Année</label>
-                                <input type="number" name="annee" min="0" placeholder="Ex : 2016" class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest">
+                                <input type="number" name="annee" min="1900" max="<?= date('Y') ?>" placeholder="Ex : 2016" class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-forest">
                             </div>
 
                             <div>
@@ -489,7 +489,7 @@ $vehicules = show_vehicules_table();
                                             <td class="px-6 py-4"><?= e($vehicule['carburant']) ?></td>
                                             <td class="px-6 py-4"><?= e($vehicule['couleur']) ?></td>
                                             <td class="px-6 py-4 whitespace-nowrap">
-                                                <button type="button" class="text-forest font-semibold mr-2">Modifier</button>
+                                                <a href="/kari2/modify/vehicules_modify_form.php?edit=<?= (int) $vehicule['vehicule_id'] ?>#vehicles" class="text-forest font-semibold mr-3">Modifier</a>
                                                 <button type="button" class="text-red-500 font-semibold">Supprimer</button>
                                             </td>
                                         </tr>
