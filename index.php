@@ -11,6 +11,7 @@ delete_client();
 
 require_once __DIR__ . '/pages/vehicules.php';
 get_vehicules_form();
+$vehicules = show_vehicules_table();
 
 ?>
 
@@ -465,6 +466,7 @@ get_vehicules_form();
                                 <thead class="bg-gray-50 text-gray-400">
                                     <tr>
                                         <th class="px-6 py-4">Véhicule</th>
+                                        <th class="px-6 py-4">Modèle</th>
                                         <th class="px-6 py-4">Immatriculation</th>
                                         <th class="px-6 py-4">Prix / jour</th>
                                         <th class="px-6 py-4">Kilométrage</th>
@@ -476,27 +478,22 @@ get_vehicules_form();
                                 </thead>
 
                                 <tbody class="divide-y divide-gray-100">
-                                    <tr>
-                                        <td class="px-6 py-4 font-semibold">Dacia Logan</td>
-                                        <td class="px-6 py-4">12345-A-6</td>
-                                        <td class="px-6 py-4">25000</td>
-                                        <td class="px-6 py-4">85000 km</td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
-                                            <button type="button" class="text-forest font-semibold mr-2">Modifier</button>
-                                            <button type="button" class="text-red-500 font-semibold">Supprimer</button>
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <td class="px-6 py-4 font-semibold">Renault Clio</td>
-                                        <td class="px-6 py-4">23456-B-7</td>
-                                        <td class="px-6 py-4">30000</td>
-                                        <td class="px-6 py-4">62000 km</td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
-                                            <button type="button" class="text-forest font-semibold mr-2">Modifier</button>
-                                            <button type="button" class="text-red-500 font-semibold">Supprimer</button>
-                                        </td>
-                                    </tr>
+                                    <?php foreach($vehicules as $vehicule): ?>
+                                        <tr>
+                                            <td class="px-6 py-4 font-semibold"><?= e($vehicule['marque']) ?></td>
+                                            <td class="px-6 py-4"><?= e($vehicule['modele']) ?></td>
+                                            <td class="px-6 py-4"><?= e($vehicule['immatriculation']) ?></td>
+                                            <td class="px-6 py-4"><?= e($vehicule['prix_par_jour']) ?></td>
+                                            <td class="px-6 py-4"><?= e($vehicule['kilometrage']) ?></td>
+                                            <td class="px-6 py-4"><?= e($vehicule['annee']) ?></td>
+                                            <td class="px-6 py-4"><?= e($vehicule['carburant']) ?></td>
+                                            <td class="px-6 py-4"><?= e($vehicule['couleur']) ?></td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <button type="button" class="text-forest font-semibold mr-2">Modifier</button>
+                                                <button type="button" class="text-red-500 font-semibold">Supprimer</button>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
                                 </tbody>
 
                             </table>
