@@ -1,4 +1,4 @@
-
+﻿
 <?php
 
 require_once __DIR__ . '/../config/db.php';
@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
             
         } catch (PDOException $e) {
             if ($e->getCode() === '23000') {
-                $error = "Ce numéro de téléphone ou cette adresse e-mail existe déjà.";
+                $error = "Ce numéro de téléphone ou cette adresse e-mail existe déja.";
             } else {
                 error_log($e->getMessage());
                 $error = "Une erreur est survenue pendant la modification.";
@@ -100,19 +100,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
 
     <title>Kari | Modifier un client</title>
 
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-
-    <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
 
 <body class="min-h-screen bg-[#f5f7f5] font-sans text-ink">
 
-
-    <header class="h-20 bg-white border-b border-gray-100 px-5 md:px-8 flex items-center justify-between">
+<header class="h-20 bg-white border-b border-gray-100 px-5 md:px-8 flex items-center justify-between">
         <div>
             <p class="text-xs text-gray-400">Kari / Gestion / Clients</p>
             <h1 class="font-display font-bold text-lg">Espace de gestion</h1>
@@ -123,11 +120,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
         </div>
     </header>
 
+<main class="max-w-4xl mx-auto p-5 md:p-8">
 
-    <main class="max-w-4xl mx-auto p-5 md:p-8">
-
-
-        <div class="mb-8">
+<div class="mb-8">
             <p class="text-sm text-forest font-semibold">Gestion des clients</p>
 
             <h2 class="font-display text-3xl font-extrabold mt-1">
@@ -135,12 +130,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
             </h2>
 
             <p class="text-gray-400 mt-2">
-                Modifiez les informations du client sélectionné.
+                Modifiez les informations du client sÃ©lectionnÃ©.
             </p>
         </div>
 
-
-        <div class="bg-white rounded-2xl border border-gray-100 p-6 md:p-8">
+<div class="bg-white rounded-2xl border border-gray-100 p-6 md:p-8">
 
             <div class="mb-6">
                 <h3 class="font-display font-bold text-lg">
@@ -148,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
                 </h3>
 
                 <p class="text-sm text-gray-400 mt-1">
-                    Modifiez les champs souhaités.
+                    Modifiez les champs souhaitÃ©s.
                 </p>
             </div>
 
@@ -162,8 +156,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-
-                    <div>
+<div>
                         <label class="block text-sm font-semibold mb-2">
                             Nom
                         </label>
@@ -179,10 +172,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
                         >
                     </div>
 
-
-                    <div>
+<div>
                         <label class="block text-sm font-semibold mb-2">
-                            Prénom
+                            PrÃ©nom
                         </label>
 
                         <input
@@ -196,10 +188,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
                         >
                     </div>
 
-
-                    <div>
+<div>
                         <label class="block text-sm font-semibold mb-2">
-                            Téléphone
+                            TÃ©lÃ©phone
                         </label>
 
                         <input
@@ -212,8 +203,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
                         >
                     </div>
 
-
-                    <div>
+<div>
                         <label class="block text-sm font-semibold mb-2">
                             Adresse e-mail
                         </label>
@@ -228,8 +218,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
                         >
                     </div>
 
-
-                    <div>
+<div>
                         <label class="block text-sm font-semibold mb-2">
                             Ville
                         </label>
@@ -245,8 +234,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
                         >
                     </div>
 
-
-                    <div>
+<div>
                         <label class="block text-sm font-semibold mb-2">
                             Date d'obtention du permis
                         </label>
@@ -262,8 +250,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_client'])) {
 
                 </div>
 
-
-                <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 mt-8 pt-6 border-t border-gray-100">
+<div class="flex flex-col-reverse sm:flex-row justify-end gap-3 mt-8 pt-6 border-t border-gray-100">
 
                     <a
                         href="/kari2/index.php#clients"
