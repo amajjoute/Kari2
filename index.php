@@ -14,6 +14,9 @@ get_vehicules_form();
 $vehicules = show_vehicules_table();
 delete_vehicule();
 
+require_once __DIR__ . '/pages/reservations.php';
+get_reservation_form();
+
 ?>
 
 <!DOCTYPE html>
@@ -545,14 +548,15 @@ delete_vehicule();
 
                     <h3 class="font-display font-bold text-lg mb-5">Nouvelle réservation</h3>
 
-                    <form method="POST" action="" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                    <form method="POST" action="/kari2/index.php#reservations" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
 
                         <div>
                             <label class="block text-sm font-semibold mb-2">Client</label>
                             <select name="client_id" class="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white">
                                 <option value="">Sélectionner un client</option>
-                                <option value="1">Client #001</option>
-                                <option value="2">Client #002</option>
+                                <?php foreach($clients as $client): ?>
+                                    <option value="<?= e((int) $client['client_id']) ?>"><?= e($client['nom']) ?> <?= e($client['prenom']) ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
 
@@ -560,8 +564,9 @@ delete_vehicule();
                             <label class="block text-sm font-semibold mb-2">Véhicule</label>
                             <select name="vehicule_id" class="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white">
                                 <option value="">Sélectionner un véhicule</option>
-                                <option value="1">Dacia Logan - 12345-A-6</option>
-                                <option value="2">Renault Clio - 23456-B-7</option>
+                                <?php foreach($vehicules as $vehicule): ?>
+                                    <option value="<?= (int) $vehicule['vehicule_id'] ?>"><?= e($vehicule['marque']) ?> <?= e($vehicule['modele']) ?> - <?= e($vehicule['immatriculation']) ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
 
@@ -588,16 +593,16 @@ delete_vehicule();
                         <div>
                             <label class="block text-sm font-semibold mb-2">Statut</label>
                             <select name="statut" class="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white">
-                                <option value="enattente">En attente</option>
+                                <option value="en_attente">En attente</option>
                                 <option value="confirmee">Confirmée</option>
-                                <option value="encours">En cours</option>
+                                <option value="en_cours">En cours</option>
                                 <option value="terminee">Terminée</option>
                                 <option value="annulee">Annulée</option>
                             </select>
                         </div>
 
                         <div class="md:col-span-2 xl:col-span-3">
-                            <button type="submit" class="bg-forest text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#164735] transition">
+                            <button type="submit" name="add_reservation" class="bg-forest text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#164735] transition">
                                 Créer la réservation
                             </button>
                         </div>
