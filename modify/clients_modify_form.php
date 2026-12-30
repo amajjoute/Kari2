@@ -2,7 +2,7 @@
 <?php
 
 require_once __DIR__ . '/../config/db.php';
-require_once __DIR__ . '/../pages_functions/clients.php';
+require_once __DIR__ . '/../pages_oop/clients.php';
 
 $id = filter_input(INPUT_GET, 'edit', FILTER_VALIDATE_INT);
 
