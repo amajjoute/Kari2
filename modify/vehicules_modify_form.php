@@ -1,10 +1,8 @@
 
 <?php
 
-use const Dom\VALIDATION_ERR;
-
 require_once __DIR__ . '/../config/db.php';
-require_once __DIR__ . '/../pages/vehicules.php';
+require_once __DIR__ . '/../pages_functions/vehicules.php';
 
 $id = filter_input(INPUT_GET, 'edit', FILTER_VALIDATE_INT);
 

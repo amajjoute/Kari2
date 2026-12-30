@@ -2,19 +2,19 @@
 
 require_once __DIR__ . '/config/db.php';
 
-require_once __DIR__ . '/pages/dashboard.php';
+require_once __DIR__ . '/pages_functions/dashboard.php';
 
-require_once __DIR__ . '/pages/clients.php';
+require_once __DIR__ . '/pages_functions/clients.php';
 get_clients_form();
 $clients = show_clients_table();
 delete_client();
 
-require_once __DIR__ . '/pages/vehicules.php';
+require_once __DIR__ . '/pages_functions/vehicules.php';
 get_vehicules_form();
 $vehicules = show_vehicules_table();
 delete_vehicule();
 
-require_once __DIR__ . '/pages/reservations.php';
+require_once __DIR__ . '/pages_functions/reservations.php';
 get_reservation_form();
 
 ?>
