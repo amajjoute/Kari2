@@ -14,5 +14,6 @@
             "database": "kari",
             "username": "root"
         }
-    ]
+    ],
+    "liveServer.settings.port": 5501
 }
